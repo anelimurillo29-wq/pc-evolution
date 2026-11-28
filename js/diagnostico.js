@@ -54,6 +54,23 @@ const casosPC = [
 let casoActual = 0;
 let puntosDiagnostico = 0;
 let respondido = false;
+let opcionesMezcladas = [];
+
+function mezclarOpcionesDiagnostico(caso) {
+    const opciones = caso.opciones.map((texto, indice) => ({
+        texto: texto,
+        esCorrecta: indice === caso.correcta
+    }));
+
+    for (let i = opciones.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [opciones[i], opciones[j]] =
+        [opciones[j], opciones[i]];
+    }
+
+    return opciones;
+}
 
 function iniciarDiagnostico() {
     casoActual = 0;
@@ -72,6 +89,8 @@ function mostrarCaso() {
     }
 
     const caso = casosPC[casoActual];
+
+    opcionesMezcladas = mezclarOpcionesDiagnostico(caso);
 
     zona.innerHTML = `
         <div class="diagnostico-juego">
@@ -97,11 +116,11 @@ function mostrarCaso() {
                 <h3>${caso.pregunta}</h3>
 
                 <div class="opciones-diagnostico">
-                    ${caso.opciones.map((opcion, indice) => `
+                    ${opcionesMezcladas.map((opcion, indice) => `
                         <button class="opcion-diagnostico"
                             onclick="responderDiagnostico(${indice})">
                             <span>${String.fromCharCode(65 + indice)}</span>
-                            ${opcion}
+                            ${opcion.texto}
                         </button>
                     `).join("")}
                 </div>
@@ -133,19 +152,25 @@ function responderDiagnostico(indice) {
     const botones = document.querySelectorAll(".opcion-diagnostico");
     const mensaje = document.getElementById("respuestaDiagnostico");
 
-    if (indice === caso.correcta) {
+    if (opcionesMezcladas[indice].esCorrecta) {
         puntosDiagnostico++;
         botones[indice].classList.add("respuesta-correcta");
         mensaje.textContent = "🎉 ¡Correcto! " + caso.explicacion;
     } else {
         botones[indice].classList.add("respuesta-incorrecta");
-        botones[caso.correcta].classList.add("respuesta-correcta");
+
+        const indiceCorrecto = opcionesMezcladas.findIndex(
+            opcion => opcion.esCorrecta
+        );
+
+        botones[indiceCorrecto].classList.add("respuesta-correcta");
         mensaje.textContent = "¡Buen intento! " + caso.explicacion;
     }
 
     botones.forEach(boton => boton.disabled = true);
 
     document.getElementById("siguienteCaso").disabled = false;
+
     document.querySelector(".diagnostico-marcador div:nth-child(2) strong")
         .textContent = puntosDiagnostico;
 }
@@ -188,4 +213,5 @@ function mostrarResultado() {
         </div>
     `;
 }
-console.log("El juego detective se cargó")
+
+console.log("El juego detective se cargó");

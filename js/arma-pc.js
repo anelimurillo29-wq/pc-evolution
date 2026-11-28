@@ -38,13 +38,11 @@ function iniciarArmaPC() {
                     <div class="titulo-torre">MI COMPUTADORA</div>
 
                     <div class="placa-visual">
-
                         <button class="zona-pc" data-zona="zona1">1</button>
                         <button class="zona-pc" data-zona="zona2">2</button>
                         <button class="zona-pc" data-zona="zona3">3</button>
                         <button class="zona-pc" data-zona="zona4">4</button>
                         <button class="zona-pc" data-zona="zona5">5</button>
-
                     </div>
                 </div>
 
@@ -77,7 +75,17 @@ function iniciarArmaPC() {
 function mostrarPiezasPC() {
     const banco = document.getElementById("bancoPC");
 
-    componentesPC.forEach(pieza => {
+    // Mezclar las piezas en cada partida
+    const piezasMezcladas = [...componentesPC];
+
+    for (let i = piezasMezcladas.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [piezasMezcladas[i], piezasMezcladas[j]] =
+        [piezasMezcladas[j], piezasMezcladas[i]];
+    }
+
+    piezasMezcladas.forEach(pieza => {
         const boton = document.createElement("button");
 
         boton.className = "pieza-pc";
@@ -151,4 +159,5 @@ function actualizarMarcadorPC() {
     document.getElementById("piezasPC").textContent =
         piezasCorrectas + " / 5";
 }
-console.log("El juego arma la PC se cargó")
+
+console.log("El juego arma la PC se cargó");

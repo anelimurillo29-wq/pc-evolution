@@ -195,28 +195,22 @@ function iniciarJuego(tipo) {
 
         iniciarMemoria();
 
-        document.getElementById("zona-juego").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
     } else if (tipo === "arma") {
 
         iniciarArmaPC();
-
-        document.getElementById("zona-juego").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
 
     } else if (tipo === "diagnostico") {
 
         iniciarDiagnostico();
 
-        document.getElementById("zona-juego").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+    } else if (tipo === "reparacion") {
+
+        iniciarReparacion();
 
     }
+
+    document.getElementById("zona-juego").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }

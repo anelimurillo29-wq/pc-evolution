@@ -2859,3 +2859,254 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* INFORMACIÓN ACADÉMICA */
+
+.datos-proyecto {
+    padding: 60px 8%;
+    background: linear-gradient(135deg, #fff8fc, #f4efff);
+    text-align: center;
+}
+
+.titulo-datos span {
+    color: #b184c5;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.titulo-datos h2 {
+    color: #76558f;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.titulo-datos p {
+    color: #777080;
+    margin-bottom: 35px;
+}
+
+.tarjeta-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.dato {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    padding: 22px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(130, 100, 150, 0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dato:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(130, 100, 150, 0.18);
+}
+
+.dato > span {
+    font-size: 30px;
+}
+
+.dato h3 {
+    color: #80609a;
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.dato p {
+    color: #625b6b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TARJETA DEL TALLER DE REPARACIÓN */
+
+.juego-card.reparacion {
+    background: linear-gradient(145deg, #e5f8f1, #d5f1ed);
+    border: 1px solid #b8e3d8;
+    position: relative;
+    overflow: hidden;
+}
+
+.juego-card.reparacion .juego-numero {
+    color: #4a9e8a;
+}
+
+.juego-card.reparacion .juego-categoria {
+    color: #368b78;
+}
+
+.juego-card.reparacion h3 {
+    color: #286b60;
+}
+
+.juego-card.reparacion p {
+    color: #547c74;
+}
+
+.juego-card.reparacion button {
+    background: #479e89;
+    color: white;
+}
+
+.juego-card.reparacion button:hover {
+    background: #327d6d;
+}
+
+/* BOTÓN AZUL - ARMA LA PC */
+
+.juego-card.arma button {
+    background: #659bd5;
+    color: white;
+}
+
+.juego-card.arma button:hover {
+    background: #477fb9;
+}
+
+/* BOTÓN ROSADO - DETECTIVE TECNOLÓGICO */
+
+.juego-card.diagnostico button {
+    background: #d88eaf;
+    color: white;
+}
+
+.juego-card.diagnostico button:hover {
+    background: #bd7092;
+}
+
+/* CONCLUSIÓN PERSONAL */
+
+.conclusion-proyecto {
+    position: relative;
+    overflow: hidden;
+    margin: 70px 8%;
+    padding: 45px;
+    background: linear-gradient(135deg, #f1eafa, #fff5fa);
+    border-radius: 25px;
+}
+
+.conclusion-proyecto h2,
+.fuentes-proyecto h2 {
+    color: #76558f;
+    font-size: 30px;
+    margin: 15px 0 25px;
+}
+
+.conclusion-decoracion {
+    position: absolute;
+    right: 35px;
+    top: 20px;
+    font-size: 55px;
+    color: #d9c3e8;
+}
+
+.conclusion-contenido {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.conclusion-icono {
+    font-size: 65px;
+    flex-shrink: 0;
+}
+
+.conclusion-contenido p {
+    color: #625b6b;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+
+/* FUENTES CONSULTADAS */
+
+.fuentes-proyecto {
+    padding: 55px 8%;
+    background: #fffafd;
+}
+
+.fuentes-intro {
+    color: #777080;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.lista-fuentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fuente-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 23px;
+    background: white;
+    border: 1px solid #eee2f3;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(130, 100, 150, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.fuente-item:hover {
+    transform: translateY(-6px);
+}
+
+.fuente-item > span {
+    font-size: 30px;
+}
+
+.fuente-item h3 {
+    color: #80609a;
+    margin: 0 0 10px;
+}
+
+.fuente-item p {
+    color: #625b6b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.fuente-item a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #a16db8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.fuente-item a:hover {
+    text-decoration: underline;
+}
+
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .conclusion-proyecto {
+        margin: 40px 5%;
+        padding: 28px;
+    }
+
+    .conclusion-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .conclusion-proyecto h2,
+    .fuentes-proyecto h2 {
+        font-size: 25px;
+    }
+
+}
