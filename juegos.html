@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Evolution | Juegos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">💻 PC Evolution</div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="internos.html">Internos</a>
+        <a href="externos.html">Externos</a>
+        <a href="funcionamiento.html">Funcionamiento</a>
+        <a href="juegos.html">Juegos</a>
+    </nav>
+</header>
+
+<main class="juegos">
+
+    <section class="juegos-portada">
+        <span>✦ APRENDE JUGANDO ✦</span>
+        <h1>¡Pon a prueba tus conocimientos!</h1>
+        <p>
+            Explora, relaciona y resuelve desafíos sobre el mundo
+            de las computadoras. ¿Estás listo para convertirte
+            en un experto?
+        </p>
+        <div class="juegos-decoracion">🎮 💻 ✨</div>
+    </section>
+
+    <section class="menu-juegos">
+        <div class="titulo-juegos">
+            <span>ELIGE TU DESAFÍO</span>
+            <h2>Zona interactiva</h2>
+            <p>Tres retos diferentes te esperan.</p>
+        </div>
+
+        <div class="tarjetas-juegos">
+
+            <article class="juego-card memoria">
+                <span class="juego-numero">01</span>
+                <div class="juego-icono">🧠</div>
+                <span class="juego-categoria">MEMORIA</span>
+                <h3>Memoria de componentes</h3>
+                <p>Encuentra las parejas correctas relacionando cada componente con su función.</p>
+                <button onclick="iniciarJuego('memoria')">Jugar ahora →</button>
+            </article>
+
+            <article class="juego-card arma">
+                <span class="juego-numero">02</span>
+                <div class="juego-icono">🖥️</div>
+                <span class="juego-categoria">CONSTRUCCIÓN</span>
+                <h3>¡Arma la PC!</h3>
+                <p>Demuestra cuánto sabes ubicando cada componente en su lugar correspondiente.</p>
+                <button onclick="iniciarJuego('arma')">Jugar ahora →</button>
+            </article>
+
+            <article class="juego-card diagnostico">
+                <span class="juego-numero">03</span>
+                <div class="juego-icono">🔍</div>
+                <span class="juego-categoria">DIAGNÓSTICO</span>
+                <h3>Detective tecnológico</h3>
+                <p>Analiza diferentes situaciones y descubre cuál sería la solución adecuada.</p>
+                <button onclick="iniciarJuego('diagnostico')">Jugar ahora →</button>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="zona-juego" class="zona-juego">
+        <p>Selecciona un desafío para comenzar.</p>
+    </section>
+<nav class="navegacion-paginas">
+    <a href="funcionamiento.html" class="boton-pagina boton-anterior">
+        ← Anterior: Funcionamiento
+    </a>
+
+    <a href="index.html" class="boton-pagina boton-siguiente">
+        Inicio 🏠
+    </a>
+</nav>
+</main>
+
+<footer>
+    <p>PC Evolution · Explorando la evolución tecnológica</p>
+</footer>
+<script src="js/memoria.js"></script>
+<script src="js/arma-pc.js"></script>
+<script src="js/diagnostico.js"></script>
+</body>
+</html>
